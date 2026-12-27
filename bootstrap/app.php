@@ -12,8 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Aplikasi berjalan di belakang proxy HTTPS (Render + nginx).
+        // Aplikasi berjalan di belakang proxy HTTPS (Vercel + nginx).
         $middleware->trustProxies(at: '*');
+        $middleware->alias(['staff' => \App\Http\Middleware\EnsureStaffRole::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -29,7 +29,7 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Owner Routes
-Route::prefix('owner')->name('owner.')->group(function () {
+Route::middleware('staff:owner')->prefix('owner')->name('owner.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Settings & Staff Management
@@ -47,7 +47,7 @@ Route::prefix('owner')->name('owner.')->group(function () {
 });
 
 // Admin Routes
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::middleware('staff:admin,owner')->prefix('admin')->name('admin.')->group(function () {
     // Kelola Menu
     Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
     Route::post('/menu', [MenuController::class, 'store'])->name('menu.store');
@@ -70,7 +70,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 // Cashier Routes
-Route::prefix('cashier')->name('cashier.')->group(function () {
+Route::middleware('staff:cashier,owner')->prefix('cashier')->name('cashier.')->group(function () {
     Route::get('/orders', [CashierOrderController::class, 'index'])->name('orders.index');
     Route::get('/menu-stock', [CashierOrderController::class, 'menuStock'])->name('menu.stock');
     Route::post('/orders/manual', [CashierOrderController::class, 'storeManualOrder'])->name('orders.store-manual');
@@ -79,7 +79,7 @@ Route::prefix('cashier')->name('cashier.')->group(function () {
 });
 
 // Kitchen Routes
-Route::prefix('kitchen')->name('kitchen.')->group(function () {
+Route::middleware('staff:kitchen,owner')->prefix('kitchen')->name('kitchen.')->group(function () {
     Route::get('/orders', [KitchenOrderController::class, 'index'])->name('orders.index');
     Route::patch('/orders/{id}/status', [KitchenOrderController::class, 'updateStatus'])->name('orders.updateStatus');
 });

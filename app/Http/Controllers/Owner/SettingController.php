@@ -47,10 +47,6 @@ class SettingController extends Controller
 
     public function updateProfile(Request $request)
     {
-        if (!session('auth_token') || strtolower(session('user.role') ?? '') !== 'owner') {
-            return redirect()->route('login')->with('error', 'Silakan login sebagai owner.');
-        }
-
         $request->validate([
             'restaurant_name' => 'required|string|max:255',
             'address'         => 'required|string',
