@@ -6,7 +6,7 @@ use App\Http\Controllers\Admin\DiningTableController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Cashier\CashierOrderController;
-use App\Http\Controllers\kitchen\KitchenOrderController;
+use App\Http\Controllers\Kitchen\KitchenOrderController;
 use App\Http\Controllers\MenuUserController;
 use App\Http\Controllers\OrderUserController;
 use App\Http\Controllers\Owner\DashboardController;

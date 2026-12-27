@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Owner;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Storage;
 
 class SettingController extends Controller
 {
@@ -36,8 +36,10 @@ class SettingController extends Controller
             'opening_hours'   => '08.00 - 21.00 WIB',
         ];
 
-        if (Storage::exists('restaurant.json')) {
-            $profile = json_decode(Storage::get('restaurant.json'), true) ?? $profile;
+        $saved = DB::table('restaurant_settings')->where('id', 1)->first(array_keys($profile));
+
+        if ($saved) {
+            $profile = (array) $saved;
         }
 
         return view('pages.owner.setting', compact('users', 'profile'));
@@ -45,6 +47,10 @@ class SettingController extends Controller
 
     public function updateProfile(Request $request)
     {
+        if (!session('auth_token') || strtolower(session('user.role') ?? '') !== 'owner') {
+            return redirect()->route('login')->with('error', 'Silakan login sebagai owner.');
+        }
+
         $request->validate([
             'restaurant_name' => 'required|string|max:255',
             'address'         => 'required|string',
@@ -59,7 +65,7 @@ class SettingController extends Controller
             'opening_hours'   => $request->opening_hours,
         ];
 
-        Storage::put('restaurant.json', json_encode($data, JSON_PRETTY_PRINT));
+        DB::table('restaurant_settings')->updateOrInsert(['id' => 1], $data);
 
         return back()->with('success', 'Profil restoran berhasil diperbarui!');
     }
